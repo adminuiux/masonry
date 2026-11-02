@@ -5,10 +5,12 @@
   "main": "dist/masonry.js",
   "module": "dist/masonry.esm.js",
   "browser": "dist/masonry.min.js",
+  "types": "dist/masonry.d.ts",
   "unpkg": "dist/masonry.min.js",
   "jsdelivr": "dist/masonry.min.js",
   "exports": {
     ".": {
+      "types": "./dist/masonry.d.ts",
       "import": "./dist/masonry.esm.js",
       "require": "./dist/masonry.js",
       "default": "./dist/masonry.js"
