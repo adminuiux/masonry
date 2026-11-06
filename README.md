@@ -61,16 +61,16 @@ Or from local project assets:
 <div class="masonry-container" data-columns="3" data-gap="16" data-preview="true" data-thumb-preview="true">
     <!-- Featured 2-column span item -->
     <div class="masonry-item rounded-4 overflow-hidden" data-span="2" data-aspect-ratio="16/9" data-caption="Nordic Glacial Lake" data-category="Nature">
-        <img src="path/to/image1.jpg" alt="Nordic Glacial Lake" class="w-100 h-100 object-fit-cover">
+        <img src="path/to/image1.jpg" alt="Nordic Glacial Lake" class="w-100 h-100 object-fit-cover" />
     </div>
 
     <!-- Regular items -->
     <div class="masonry-item rounded-4 overflow-hidden" data-aspect-ratio="3/4" data-caption="Modern Glass Villa" data-category="Architecture">
-        <img src="path/to/image2.jpg" alt="Modern Glass Villa" class="w-100 h-100 object-fit-cover">
+        <img src="path/to/image2.jpg" alt="Modern Glass Villa" class="w-100 h-100 object-fit-cover" />
     </div>
 
     <div class="masonry-item rounded-4 overflow-hidden" data-aspect-ratio="1/1" data-caption="Studio Portrait" data-category="People">
-        <img src="path/to/image3.jpg" alt="Studio Portrait" class="w-100 h-100 object-fit-cover">
+        <img src="path/to/image3.jpg" alt="Studio Portrait" class="w-100 h-100 object-fit-cover" />
     </div>
 </div>
 ```
@@ -81,10 +81,10 @@ Any collection of elements can trigger the fullscreen photo slider without using
 
 ```html
 <div data-gallery-lightbox="myProductGallery" data-caption="Executive Chronograph" data-category="Watches" data-thumb-preview="true">
-    <img src="watch-1.jpg" alt="Executive Chronograph">
+    <img src="watch-1.jpg" alt="Executive Chronograph" />
 </div>
 <div data-gallery-lightbox="myProductGallery" data-caption="Titanium Case Detail" data-category="Watches">
-    <img src="watch-2.jpg" alt="Titanium Case Detail">
+    <img src="watch-2.jpg" alt="Titanium Case Detail" />
 </div>
 ```
 
@@ -94,26 +94,26 @@ Any collection of elements can trigger the fullscreen photo slider without using
 
 The plugin automatically initializes any container with `.adminuiux-masonry`, `[data-adminuiux-masonry]`, `.masonry-container`, or `[data-masonry]`.
 
-| Attribute | Target | Type | Default | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `data-columns` / `data-column` | Container | `number` | `3` | Number of columns. Also accepts aliases `data-cols` and `data-col`. |
-| `data-gap` | Container | `number` | `16` | Gap between masonry items in pixels. |
-| `data-responsive` | Container | `JSON string` | `null` | Responsive breakpoint map, e.g. `'{"576": 2, "992": 4}'`. |
-| `data-preview` | Container | `boolean` | `true` | Enables interactive fullscreen photo slider on click. |
-| `data-thumb-preview` | Container / Item | `boolean` | `true` | Show or hide the bottom thumbnail rail in preview. |
-| `data-item-selector` | Container | `string` | auto | Item selector (`.adminuiux-masonry-item, .masonry-item`). |
-| `data-cols-xs` | Container | `number` | `1` | Column count on screens `< 576px`. |
-| `data-cols-sm` | Container | `number` | `2` | Column count on screens `576px – 767px`. |
-| `data-cols-md` | Container | `number` | `2` | Column count on screens `768px – 991px`. |
-| `data-cols-lg` | Container | `number` | `3` | Column count on screens `992px – 1199px`. |
-| `data-cols-xl` | Container | `number` | `3` | Column count on screens `>= 1200px`. |
-| `data-aspect-ratio` | Item | `string` | `auto` | Aspect ratio hint (`"16/9"`, `"4/3"`, `"1/1"`, `"3/4"`). Precomputes item height. |
-| `data-span` | Item | `number` | `1` | Column span count (e.g. `2` to span across two columns). |
-| `data-caption` | Item | `string` | `alt text` | Slide title displayed in the lightbox. |
-| `data-category` | Item | `string` | `""` | Category badge text in the lightbox. |
-| `data-description` | Item | `string` | `""` | Detailed description text in the lightbox. |
-| `data-src` | Item | `string` | `img.src` | High-resolution image source for lightbox inspection. |
-| `data-gallery-lightbox`| Standalone Element| `string` | `""` | Group name for standalone elements to open in lightbox. |
+| Attribute                      | Target             | Type          | Default    | Description                                                                       |
+| :----------------------------- | :----------------- | :------------ | :--------- | :-------------------------------------------------------------------------------- |
+| `data-columns` / `data-column` | Container          | `number`      | `3`        | Number of columns. Also accepts aliases `data-cols` and `data-col`.               |
+| `data-gap`                     | Container          | `number`      | `16`       | Gap between masonry items in pixels.                                              |
+| `data-responsive`              | Container          | `JSON string` | `null`     | Responsive breakpoint map, e.g. `'{"576": 2, "992": 4}'`.                         |
+| `data-preview`                 | Container          | `boolean`     | `true`     | Enables interactive fullscreen photo slider on click.                             |
+| `data-thumb-preview`           | Container / Item   | `boolean`     | `true`     | Show or hide the bottom thumbnail rail in preview.                                |
+| `data-item-selector`           | Container          | `string`      | auto       | Item selector (`.adminuiux-masonry-item, .masonry-item`).                         |
+| `data-cols-xs`                 | Container          | `number`      | `1`        | Column count on screens `< 576px`.                                                |
+| `data-cols-sm`                 | Container          | `number`      | `2`        | Column count on screens `576px – 767px`.                                          |
+| `data-cols-md`                 | Container          | `number`      | `2`        | Column count on screens `768px – 991px`.                                          |
+| `data-cols-lg`                 | Container          | `number`      | `3`        | Column count on screens `992px – 1199px`.                                         |
+| `data-cols-xl`                 | Container          | `number`      | `3`        | Column count on screens `>= 1200px`.                                              |
+| `data-aspect-ratio`            | Item               | `string`      | `auto`     | Aspect ratio hint (`"16/9"`, `"4/3"`, `"1/1"`, `"3/4"`). Precomputes item height. |
+| `data-span`                    | Item               | `number`      | `1`        | Column span count (e.g. `2` to span across two columns).                          |
+| `data-caption`                 | Item               | `string`      | `alt text` | Slide title displayed in the lightbox.                                            |
+| `data-category`                | Item               | `string`      | `""`       | Category badge text in the lightbox.                                              |
+| `data-description`             | Item               | `string`      | `""`       | Detailed description text in the lightbox.                                        |
+| `data-src`                     | Item               | `string`      | `img.src`  | High-resolution image source for lightbox inspection.                             |
+| `data-gallery-lightbox`        | Standalone Element | `string`      | `""`       | Group name for standalone elements to open in lightbox.                           |
 
 ---
 
@@ -121,7 +121,7 @@ The plugin automatically initializes any container with `.adminuiux-masonry`, `[
 
 ```javascript
 // Initialize programmatic instance
-const container = document.querySelector('.adminuiux-masonry');
+const container = document.querySelector(".adminuiux-masonry");
 const masonry = new AdminUIUXMasonry(container, {
     columns: 3,
     gap: 20,
@@ -130,8 +130,8 @@ const masonry = new AdminUIUXMasonry(container, {
     responsive: {
         576: 2,
         992: 3,
-        1200: 4
-    }
+        1200: 4,
+    },
 });
 
 // Change column count dynamically (e.g., from interactive buttons)
@@ -141,7 +141,7 @@ masonry.setColumns(4);
 masonry.addItem(`
     <div class="adminuiux-masonry-item card border-0 shadow-sm" data-caption="Dynamic Card">
         <img src="path/to/img.jpg" class="card-img-top">
-        <div class="card-body p-3"><h6>New Story</h6></div>
+        <div class="card-body"><h6>New Story</h6></div>
     </div>
 `);
 
@@ -152,22 +152,26 @@ masonry.layout(); // or masonry.refresh();
 masonry.destroy();
 
 // Open lightbox programmatically for any custom photo list
-AdminUIUXMasonry.openLightbox([
-    {
-        src: 'photo1.jpg',
-        thumb: 'thumb1.jpg',
-        title: 'Alpine Peak',
-        category: 'Travel',
-        description: 'High altitude glacial summit.'
-    },
-    {
-        src: 'photo2.jpg',
-        thumb: 'thumb2.jpg',
-        title: 'Coastal Waves',
-        category: 'Ocean',
-        description: 'Sunset long exposure over tidal reef.'
-    }
-], 0, { thumbPreview: true });
+AdminUIUXMasonry.openLightbox(
+    [
+        {
+            src: "photo1.jpg",
+            thumb: "thumb1.jpg",
+            title: "Alpine Peak",
+            category: "Travel",
+            description: "High altitude glacial summit.",
+        },
+        {
+            src: "photo2.jpg",
+            thumb: "thumb2.jpg",
+            title: "Coastal Waves",
+            category: "Ocean",
+            description: "Sunset long exposure over tidal reef.",
+        },
+    ],
+    0,
+    { thumbPreview: true },
+);
 
 // Close active lightbox programmatically
 AdminUIUXMasonry.closeLightbox();
@@ -200,7 +204,7 @@ If you need a fully customized frontend layout (custom buttons, extra actions li
 
     <div class="adminuiux-lightbox-stage" id="adminuiuxLbStage">
         <button type="button" class="adminuiux-lightbox-btn adminuiux-lightbox-nav prev" id="adminuiuxLbPrev"><i class="bi bi-chevron-left"></i></button>
-        <img src="" alt="" class="adminuiux-lightbox-img" id="adminuiuxLbImage">
+        <img src="" alt="" class="adminuiux-lightbox-img" id="adminuiuxLbImage" />
         <button type="button" class="adminuiux-lightbox-btn adminuiux-lightbox-nav next" id="adminuiuxLbNext"><i class="bi bi-chevron-right"></i></button>
     </div>
 
@@ -223,4 +227,3 @@ The plugin automatically detects the existing DOM element and binds all gestures
 ## 📄 License
 
 MIT © [AdminUIUX](https://adminuiux.com)
-
