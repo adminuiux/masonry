@@ -14,8 +14,10 @@ export interface MasonryItem {
 export interface MasonryOptions {
     columns?: number;
     gap?: number;
+    masonry?: boolean;
     preview?: boolean;
     thumbPreview?: boolean;
+    loop?: boolean;
     responsive?: {
         [minWidth: number]: number;
     };
@@ -28,6 +30,7 @@ export interface LightboxOptions {
     startIndex?: number;
     preview?: boolean;
     thumbPreview?: boolean;
+    loop?: boolean;
     onOpen?: () => void;
     onClose?: () => void;
     onChange?: (index: number) => void;
@@ -46,10 +49,13 @@ export declare class AdminUIUXMasonry {
     layout(): void;
     setColumns(cols: number): void;
     addItem(element: HTMLElement): void;
+    getGalleryItems(): Array<{ el: HTMLElement; src: string; thumb: string; title: string; category: string; description: string }>;
+    openGallery(index?: number): void;
     refresh(): void;
     destroy(): void;
 
     static openLightbox(items: Array<{ src: string; title?: string; caption?: string; thumb?: string }>, startIndex?: number, options?: LightboxOptions): void;
+    static openGallery(target: HTMLElement | string, index?: number): void;
     static closeLightbox(): void;
     static defaults: MasonryOptions;
 }

@@ -22,6 +22,7 @@
         const exportsObj = factory();
         global.AdminUIUXMasonry = exportsObj.AdminUIUXMasonry;
         global.initMasonry = exportsObj.initMasonry;
+        global.initGallery = exportsObj.initGallery;
     }
 })(typeof globalThis !== 'undefined' ? globalThis : typeof window !== 'undefined' ? window : this, function () {
     'use strict';
@@ -237,6 +238,7 @@
         currentIndex: 0,
         isZoomed: false,
         thumbPreview: true,
+        loop: false,
 
         init(options = {}) {
             if (this.element || typeof document === 'undefined') return;
@@ -485,6 +487,9 @@
             this.currentIndex = Math.max(0, Math.min(startIndex, items.length - 1));
             this.isZoomed = false;
 
+            // Default preview loop is false (can be enabled via options.loop = true or data-loop="true")
+            this.loop = options.loop !== undefined ? Boolean(options.loop) : false;
+
             // Handle data-thumb-preview (default true, can be false)
             const showThumbs = options.thumbPreview !== undefined ? options.thumbPreview : true;
             this.thumbPreview = showThumbs;
@@ -592,24 +597,52 @@
                     }
                 });
             }
+
+            // Update navigation button states when loop is false
+            const prevBtn = this.element ? this.element.querySelector('#adminuiuxLbPrev, .adminuiux-lightbox-nav.prev') : null;
+            const nextBtn = this.element ? this.element.querySelector('#adminuiuxLbNext, .adminuiux-lightbox-nav.next') : null;
+            if (prevBtn) {
+                if (!this.loop && this.currentIndex === 0) {
+                    prevBtn.classList.add('disabled');
+                    prevBtn.style.opacity = '0.25';
+                    prevBtn.style.pointerEvents = 'none';
+                } else {
+                    prevBtn.classList.remove('disabled');
+                    prevBtn.style.opacity = '';
+                    prevBtn.style.pointerEvents = '';
+                }
+            }
+            if (nextBtn) {
+                if (!this.loop && this.currentIndex === this.items.length - 1) {
+                    nextBtn.classList.add('disabled');
+                    nextBtn.style.opacity = '0.25';
+                    nextBtn.style.pointerEvents = 'none';
+                } else {
+                    nextBtn.classList.remove('disabled');
+                    nextBtn.style.opacity = '';
+                    nextBtn.style.pointerEvents = '';
+                }
+            }
         },
 
         next() {
             if (this.currentIndex < this.items.length - 1) {
                 this.currentIndex++;
-            } else {
-                this.currentIndex = 0; // loop
+                this.showCurrent(1);
+            } else if (this.loop) {
+                this.currentIndex = 0; // loop only when loop: true
+                this.showCurrent(1);
             }
-            this.showCurrent(1);
         },
 
         prev() {
             if (this.currentIndex > 0) {
                 this.currentIndex--;
-            } else {
-                this.currentIndex = this.items.length - 1; // loop
+                this.showCurrent(-1);
+            } else if (this.loop) {
+                this.currentIndex = this.items.length - 1; // loop only when loop: true
+                this.showCurrent(-1);
             }
-            this.showCurrent(-1);
         },
 
         goTo(index) {
@@ -687,11 +720,48 @@
                 options.colsXl || ds.colsXl
             );
 
+            // Support preview via data-preview or data-preview-gallery.
+            // If data-preview="false" or data-preview-gallery="false", preview is strictly disabled.
+            let isPreview = false;
+            if (options.preview !== undefined) {
+                isPreview = Boolean(options.preview);
+            } else if (ds.preview !== undefined) {
+                isPreview = ds.preview === 'true' || ds.preview === '';
+            } else if (ds.previewGallery !== undefined) {
+                isPreview = ds.previewGallery === 'true' || ds.previewGallery === '';
+            }
+
+            // Preview loop option: default is false
+            let isLoop = false;
+            if (options.loop !== undefined) {
+                isLoop = Boolean(options.loop);
+            } else if (ds.loop !== undefined) {
+                isLoop = ds.loop === 'true';
+            }
+
+            // Determine if Masonry layout is enabled.
+            // When false, the plugin operates in pure Lightbox Gallery mode without absolute positioning or layout manipulation.
+            let isMasonry = true;
+            if (options.masonry !== undefined) {
+                isMasonry = Boolean(options.masonry);
+            } else if (ds.masonry !== undefined) {
+                isMasonry = ds.masonry !== 'false';
+            } else if (ds.layout !== undefined) {
+                isMasonry = ds.layout !== 'false';
+            } else {
+                const hasMasonryClass = this.container.classList.contains('masonry-container') ||
+                    this.container.classList.contains('adminuiux-masonry');
+                const hasMasonryAttr = ds.adminuiuxMasonry !== undefined || (ds.masonry !== undefined && ds.masonry !== 'false');
+                isMasonry = hasMasonryClass || hasMasonryAttr;
+            }
+
             this.options = {
                 columns: parsedCols,
                 gap: parseInt(options.gap || ds.gap || 16, 10),
-                preview: options.preview !== undefined ? options.preview : (ds.preview === 'true' || ds.preview === ''),
+                masonry: isMasonry,
+                preview: isPreview,
                 thumbPreview: options.thumbPreview !== undefined ? options.thumbPreview : (ds.thumbPreview !== 'false'),
+                loop: isLoop,
                 itemSelector: options.itemSelector || ds.itemSelector || defaultItemSelector,
                 responsive: responsiveMap,
                 hasExplicitBreakpoints: hasExplicitBreakpoints,
@@ -710,32 +780,34 @@
         }
 
         init() {
-            this.container.style.position = 'relative';
-            this.container.classList.add('masonry-container');
-            this.layout();
+            if (this.options.masonry) {
+                this.container.style.position = 'relative';
+                this.container.classList.add('masonry-container');
+                this.layout();
 
-            // Observe images to recalculate once loaded
-            const imgs = this.container.querySelectorAll('img');
-            imgs.forEach(img => {
-                if (!img.complete) {
-                    img.addEventListener('load', () => this.layout());
-                    img.addEventListener('error', () => this.layout());
+                // Observe images to recalculate once loaded
+                const imgs = this.container.querySelectorAll('img');
+                imgs.forEach(img => {
+                    if (!img.complete) {
+                        img.addEventListener('load', () => this.layout());
+                        img.addEventListener('error', () => this.layout());
+                    }
+                });
+
+                // Delayed passes for webfont and image dimension stabilization
+                setTimeout(() => this.layout(), 120);
+                setTimeout(() => this.layout(), 400);
+
+                // Window resize listener
+                if (typeof window !== 'undefined') {
+                    window.addEventListener('resize', this.resizeHandler);
                 }
-            });
 
-            // Delayed passes for webfont and image dimension stabilization
-            setTimeout(() => this.layout(), 120);
-            setTimeout(() => this.layout(), 400);
-
-            // Window resize listener
-            if (typeof window !== 'undefined') {
-                window.addEventListener('resize', this.resizeHandler);
-            }
-
-            // Setup ResizeObserver if supported
-            if (typeof ResizeObserver !== 'undefined') {
-                this.ro = new ResizeObserver(() => this.layout());
-                this.ro.observe(this.container);
+                // Setup ResizeObserver if supported
+                if (typeof ResizeObserver !== 'undefined') {
+                    this.ro = new ResizeObserver(() => this.layout());
+                    this.ro.observe(this.container);
+                }
             }
 
             // Setup Lightbox if preview is true
@@ -885,6 +957,53 @@
             this.container.style.height = `${Math.max(0, totalHeight - (totalHeight > 0 ? gap : 0))}px`;
         }
 
+        getGalleryItems() {
+            // Find all potential gallery items: masonry items (visible or hidden) plus explicit [data-gallery-item], [data-gallery-src], .zoom-image-container, or [data-title]
+            const defaultItemSel = this.options.itemSelector;
+            const extraSelectors = '[data-gallery-item], [data-gallery-src], .zoom-image-container, [data-title], [data-caption]';
+            const selector = `${defaultItemSel}, ${extraSelectors}`;
+            const elements = Array.from(this.container.querySelectorAll(selector));
+
+            const seen = new Set();
+            const uniqueElements = elements.filter(el => {
+                const hasParentInElements = elements.some(parentEl => parentEl !== el && parentEl.contains(el));
+                if (hasParentInElements) return false;
+                if (seen.has(el)) return false;
+                seen.add(el);
+                return true;
+            });
+
+            return uniqueElements.map(el => {
+                const img = el.tagName === 'IMG' ? el : el.querySelector('img');
+                const src = el.getAttribute('data-src') || el.getAttribute('data-gallery-src') || (img ? (img.getAttribute('data-src') || img.src) : '');
+                const thumb = el.getAttribute('data-thumb') || (img ? img.src : '') || src;
+                const title = el.getAttribute('data-caption') || el.getAttribute('data-title') || (img ? (img.alt || img.title) : '') || 'Gallery Photo';
+                const category = el.getAttribute('data-category') || (el.querySelector('.badge') ? el.querySelector('.badge').textContent.trim() : '');
+                const description = el.getAttribute('data-description') || (el.querySelector('p') ? el.querySelector('p').textContent.trim() : '');
+
+                return {
+                    el,
+                    src,
+                    thumb,
+                    title,
+                    category,
+                    description
+                };
+            }).filter(item => Boolean(item.src));
+        }
+
+        openGallery(index = 0) {
+            const galleryData = this.getGalleryItems();
+            if (galleryData.length) {
+                const targetIdx = Math.max(0, Math.min(index, galleryData.length - 1));
+                Lightbox.open(galleryData, targetIdx, {
+                    thumbPreview: this.options.thumbPreview,
+                    lightboxSelector: this.options.lightboxSelector,
+                    loop: this.options.loop
+                });
+            }
+        }
+
         setupLightbox() {
             this.container.addEventListener('click', (e) => {
                 // Ignore clicks on buttons/links with specific data attributes
@@ -892,31 +1011,27 @@
                     return;
                 }
 
-                const item = e.target.closest(this.options.itemSelector);
-                if (!item) return;
+                const galleryData = this.getGalleryItems();
+                if (!galleryData.length) return;
 
-                const visibleItems = Array.from(this.container.querySelectorAll(this.options.itemSelector)).filter(el => {
-                    return !el.classList.contains('d-none') && el.style.display !== 'none';
-                });
-
-                const galleryData = visibleItems.map(el => {
-                    const img = el.querySelector('img');
-                    return {
-                        src: el.getAttribute('data-src') || (img ? img.src : ''),
-                        thumb: (img ? img.src : '') || el.getAttribute('data-src'),
-                        title: el.getAttribute('data-caption') || el.getAttribute('data-title') || (img ? img.alt : 'Gallery Photo'),
-                        category: el.getAttribute('data-category') || (el.querySelector('.badge') ? el.querySelector('.badge').textContent.trim() : ''),
-                        description: el.getAttribute('data-description') || (el.querySelector('p') ? el.querySelector('p').textContent.trim() : '')
-                    };
-                });
-
-                const clickedIndex = visibleItems.indexOf(item);
-                if (clickedIndex !== -1 && galleryData.length) {
-                    const itemThumbPreview = item.getAttribute('data-thumb-preview');
-                    const thumbPreview = itemThumbPreview !== null ? itemThumbPreview !== 'false' : this.options.thumbPreview;
-                    const lightboxSelector = item.getAttribute('data-lightbox-target') || this.options.lightboxSelector;
-                    Lightbox.open(galleryData, clickedIndex, { thumbPreview, lightboxSelector });
+                // Match clicked element with its corresponding item in full gallery list
+                let clickedIndex = galleryData.findIndex(gItem => gItem.el === e.target || gItem.el.contains(e.target));
+                if (clickedIndex === -1) {
+                    const item = e.target.closest(this.options.itemSelector) || e.target.closest('.zoom-image-container, [data-gallery-item], [data-src], img');
+                    if (!item) return;
+                    clickedIndex = galleryData.findIndex(gItem => gItem.el === item || item.contains(gItem.el) || gItem.el.contains(item));
+                    if (clickedIndex === -1) {
+                        clickedIndex = 0;
+                    }
                 }
+
+                const matchedEl = galleryData[clickedIndex] ? galleryData[clickedIndex].el : null;
+                const itemThumbPreview = matchedEl ? matchedEl.getAttribute('data-thumb-preview') : null;
+                const thumbPreview = itemThumbPreview !== null ? itemThumbPreview !== 'false' : this.options.thumbPreview;
+                const lightboxSelector = (matchedEl && matchedEl.getAttribute('data-lightbox-target')) || this.options.lightboxSelector;
+                const itemLoop = matchedEl ? matchedEl.getAttribute('data-loop') : null;
+                const loop = itemLoop !== null ? itemLoop === 'true' : this.options.loop;
+                Lightbox.open(galleryData, clickedIndex, { thumbPreview, lightboxSelector, loop });
             });
         }
 
@@ -971,6 +1086,21 @@
         Lightbox.open(items, index, options);
     };
 
+    // Static helper to open the gallery for a target masonry container (e.g. from a button or link)
+    AdminUIUXMasonry.openGallery = function (target, index = 0) {
+        if (!target) return;
+        const selector = typeof target === 'string' ? target.trim() : target;
+        const container = typeof selector === 'string' ? document.querySelector(selector) : selector;
+        if (!container) return;
+        if (container._adminuiuxMasonry) {
+            container._adminuiuxMasonry.openGallery(index);
+        } else {
+            const inst = new AdminUIUXMasonry(container, { masonry: false, preview: true });
+            container._adminuiuxMasonry = inst;
+            inst.openGallery(index);
+        }
+    };
+
     AdminUIUXMasonry.closeLightbox = function () {
         Lightbox.close();
     };
@@ -978,8 +1108,10 @@
     AdminUIUXMasonry.defaults = {
         columns: 3,
         gap: 16,
+        masonry: true,
         preview: true,
         thumbPreview: true,
+        loop: false,
         itemSelector: '.masonry-item',
         colsXs: 1,
         colsSm: 2,
@@ -992,12 +1124,14 @@
         const doc = root || (typeof document !== 'undefined' ? document : null);
         if (!doc) return [];
 
-        const containers = doc.querySelectorAll('.adminuiux-masonry, [data-adminuiux-masonry], .masonry-container, [data-masonry]');
+        const containers = doc.querySelectorAll('.adminuiux-masonry, [data-adminuiux-masonry], .masonry-container, [data-masonry], [data-gallery], [data-lightbox-gallery], [data-preview="true"], [data-preview-gallery="true"]');
         const instances = [];
 
         containers.forEach(container => {
             if (container._adminuiuxMasonry) {
-                container._adminuiuxMasonry.layout();
+                if (container._adminuiuxMasonry.options.masonry) {
+                    container._adminuiuxMasonry.layout();
+                }
                 instances.push(container._adminuiuxMasonry);
             } else {
                 const instance = new AdminUIUXMasonry(container);
@@ -1009,12 +1143,46 @@
         // Tab change listener (Bootstrap tabs)
         if (!doc._hasAdminUIUXMasonryTabListener && typeof document !== 'undefined') {
             doc._hasAdminUIUXMasonryTabListener = true;
-            document.addEventListener('shown.bs.tab', () => {
+            document.addEventListener('shown.bs.tab', (e) => {
                 setTimeout(() => {
-                    instances.forEach(inst => inst.layout());
+                    const activePane = (e.target && e.target.getAttribute('data-bs-target')) ?
+                        document.querySelector(e.target.getAttribute('data-bs-target')) : null;
+                    if (activePane) {
+                        const paneContainers = activePane.querySelectorAll('.adminuiux-masonry, [data-adminuiux-masonry], .masonry-container, [data-masonry], [data-gallery], [data-lightbox-gallery], [data-preview="true"]');
+                        paneContainers.forEach(c => {
+                            if (c._adminuiuxMasonry) {
+                                if (c._adminuiuxMasonry.options.masonry) {
+                                    c._adminuiuxMasonry.layout();
+                                }
+                            } else {
+                                const newInst = new AdminUIUXMasonry(c);
+                                c._adminuiuxMasonry = newInst;
+                                instances.push(newInst);
+                            }
+                        });
+                    }
+                    instances.forEach(inst => {
+                        if (inst.options.masonry) inst.layout();
+                    });
                 }, 50);
             });
         }
+
+        // Wire buttons/links with [data-gallery-target], [data-open-gallery], [data-masonry-target]
+        const galleryTriggers = doc.querySelectorAll('[data-gallery-target], [data-open-gallery], [data-masonry-target]');
+        galleryTriggers.forEach(trigger => {
+            if (trigger._hasGalleryTargetBound) return;
+            trigger._hasGalleryTargetBound = true;
+            trigger.addEventListener('click', (e) => {
+                e.preventDefault();
+                const rawTarget = trigger.getAttribute('data-gallery-target') ||
+                    trigger.getAttribute('data-open-gallery') ||
+                    trigger.getAttribute('data-masonry-target') || '';
+                const targetSelector = rawTarget.trim();
+                const index = parseInt(trigger.getAttribute('data-gallery-index') || 0, 10);
+                AdminUIUXMasonry.openGallery(targetSelector, index);
+            });
+        });
 
         // Also wire any element with [data-gallery-lightbox]
         const standaloneLightboxTriggers = doc.querySelectorAll('[data-gallery-lightbox]');
@@ -1038,12 +1206,18 @@
                 const idx = groupItems.indexOf(trigger);
                 const thumbPreviewAttr = trigger.getAttribute('data-thumb-preview');
                 const thumbPreview = thumbPreviewAttr !== null ? thumbPreviewAttr !== 'false' : true;
+                const loopAttr = trigger.getAttribute('data-loop');
+                const loop = loopAttr !== null ? loopAttr === 'true' : false;
                 const lightboxSelector = trigger.getAttribute('data-lightbox-target');
-                AdminUIUXMasonry.openLightbox(items, Math.max(0, idx), { thumbPreview, lightboxSelector });
+                AdminUIUXMasonry.openLightbox(items, Math.max(0, idx), { thumbPreview, lightboxSelector, loop });
             });
         });
 
         return instances;
+    }
+
+    function initGallery(root) {
+        return initMasonry(root);
     }
 
     // Auto-initialize when DOM is ready
@@ -1057,6 +1231,7 @@
 
     return {
         AdminUIUXMasonry,
-        initMasonry
+        initMasonry,
+        initGallery
     };
 });
