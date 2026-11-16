@@ -18,6 +18,6 @@ All notable changes to the `@adminuiux/masonry` plugin will be documented in thi
 - Aliases for column configuration: `data-columns`, `data-column`, `data-cols`, and `data-col`.
 - JSON responsive breakpoint map via `data-responsive='{"768": 2, "1024": 3}'`.
 - Dynamic programmatic methods: `setColumns(cols)`, `addItem(cardEl)`, `refresh()`, `layout()`, `destroy()`, `closeLightbox()`.
-- Automatic layout recalculation on Bootstrap 5 tab switch (`shown.bs.tab`).
+- Automatic layout recalculation on Bootstrap 6 tab switch (`shown.bs.tab`).
 - UMD, ESM, and browser bundle distributions.
 

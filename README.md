@@ -4,7 +4,7 @@
   <img src="masonry.png" alt="AdminUIUX Masonry & Fullscreen Lightbox Gallery JS" width="100%">
 </p>
 
-> Production-ready, zero-dependency responsive masonry layout engine and fullscreen lightbox photo slider for Bootstrap 5 and vanilla JavaScript with touch-swipe navigation, multi-column spanning, aspect ratio auto-alignment, and thumbnail preview controls.
+> Production-ready, zero-dependency responsive masonry layout engine and fullscreen lightbox photo slider for Bootstrap 6 and vanilla JavaScript with touch-swipe navigation, multi-column spanning, aspect ratio auto-alignment, and thumbnail preview controls.
 
 [![npm version](https://img.shields.io/npm/v/@adminuiux/masonry.svg)](https://www.npmjs.com/package/@adminuiux/masonry)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -25,8 +25,8 @@
 - **Touch-Swipe Detection**: High-precision mobile swipe gesture support for fluid photo browsing.
 - **Thumbnail Preview Controls**: Configurable thumbnail preview strip with `data-thumb-preview="true|false"`.
 - **Dynamic JavaScript API**: Live column switching (`setColumns`), dynamic item insertion (`addItem`), and manual recalculation (`layout` / `refresh`).
-- **Bootstrap 5 Tabs Integration**: Automatically detects tab switching (`shown.bs.tab`) and recalculates layout without zero-height collapsing.
-- **CSS Variable Color Integration**: Integrates directly with `--adminuiux-primary` and Bootstrap 5 theme tokens.
+- **Bootstrap 6 Tabs Integration**: Automatically detects tab switching (`shown.bs.tab`) and recalculates layout without zero-height collapsing.
+- **CSS Variable Color Integration**: Integrates directly with `--adminuiux-primary` and Bootstrap 6 theme tokens.
 - **Universal Distribution**: UMD, ESM, CommonJS, and Browser `<script>` tags.
 
 ---

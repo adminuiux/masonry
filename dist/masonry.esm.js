@@ -121,7 +121,7 @@ if (typeof exports === 'object' && typeof module !== 'undefined') {
                 max-width: 100%;
                 max-height: calc(100vh - 220px);
                 object-fit: contain;
-                border-radius: var(--bs-border-radius, 0.75rem);
+                border-radius: var(--radius-3, var(--bs-border-radius, 0.375rem));
                 box-shadow: 0 20px 40px rgba(0,0,0,0.6);
                 transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease;
                 touch-action: none;
@@ -153,8 +153,8 @@ if (typeof exports === 'object' && typeof module !== 'undefined') {
                 color: #ffffff;
             }
             .adminuiux-lightbox-btn.active {
-                background: var(--adminuiux-primary, #3b82f6);
-                border-color: var(--adminuiux-primary, #3b82f6);
+                background: var(--theme-base, var(--primary-base, var(--bs-primary, #0d6efd)));
+                border-color: var(--theme-base, var(--primary-base, var(--bs-primary, #0d6efd)));
             }
             .adminuiux-lightbox-nav {
                 position: absolute;
@@ -206,15 +206,15 @@ if (typeof exports === 'object' && typeof module !== 'undefined') {
             }
             .adminuiux-lightbox-thumb.active {
                 opacity: 1;
-                border-color: var(--adminuiux-primary, #3b82f6);
+                border-color: var(--theme-base, var(--primary-base, var(--bs-primary, #0d6efd)));
                 transform: scale(1.05);
             }
             .adminuiux-lightbox-thumb:hover {
                 opacity: 0.85;
             }
             .adminuiux-lightbox-badge-primary {
-                background-color: var(--adminuiux-primary, #3b82f6);
-                color: #ffffff;
+                background-color: var(--theme-base, var(--primary-base, var(--bs-primary, #0d6efd)));
+                color: var(--theme-contrast, var(--primary-contrast, var(--bs-white, #ffffff)));
             }
         `;
         document.head.appendChild(style);
@@ -260,8 +260,8 @@ if (typeof exports === 'object' && typeof module !== 'undefined') {
                 <div class="backdrop"></div>
                 <div class="adminuiux-lightbox-topbar">
                     <div class="d-flex align-items-center gap-2">
-                        <span class="badge adminuiux-lightbox-badge-primary rounded-pill px-3 py-1 font-monospace" id="adminuiuxLbCounter">1 / 1</span>
-                        <span class="text-white-50 small ms-2 d-none d-sm-inline" id="adminuiuxLbCategory">Gallery</span>
+                        <span class="badge adminuiux-lightbox-badge-primary rounded-pill px-6 py-2 font-monospace" id="adminuiuxLbCounter">1 / 1</span>
+                        <span class="fg-white fg-50 small ms-4 d-none sm:d-inline" id="adminuiuxLbCategory">Gallery</span>
                     </div>
                     <div class="d-flex align-items-center gap-2">
                         <button type="button" class="adminuiux-lightbox-btn adminuiux-lightbox-zoom" id="adminuiuxLbZoom" title="Toggle Zoom" aria-label="Zoom">
@@ -290,10 +290,10 @@ if (typeof exports === 'object' && typeof module !== 'undefined') {
                 </div>
 
                 <div class="adminuiux-lightbox-bottom">
-                    <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
                         <div>
-                            <h6 class="text-white mb-0 fw-semibold" id="adminuiuxLbTitle">Image Preview</h6>
-                            <p class="text-white-50 small mb-0" id="adminuiuxLbDesc"></p>
+                            <h6 class="fg-white mb-0 fw-semibold" id="adminuiuxLbTitle">Image Preview</h6>
+                            <p class="fg-white fg-50 small mb-0" id="adminuiuxLbDesc"></p>
                         </div>
                     </div>
                     <div class="adminuiux-lightbox-thumbs" id="adminuiuxLbThumbs"></div>
