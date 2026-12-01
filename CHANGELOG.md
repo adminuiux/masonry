@@ -2,6 +2,15 @@
 
 All notable changes to the `@adminuiux/masonry` plugin will be documented in this file.
 
+## [1.0.1] - 2026-11-19
+
+### Added / Updated
+- Exported `initGallery` helper for auto-discovering standalone gallery and lightbox grids (`[data-gallery-target]`, `[data-lightbox-target]`).
+- Added `data-loop` support (default `false`, set `true` to enable cyclical carousel navigation).
+- Lightbox integration with Bootstrap 6 tab switching reflow (`shown.bs.tab`) and dynamic DOM updates.
+- Updated AdminUIUX design system token integration and enhanced tooltip styling.
+- Added comprehensive unit test assertions for `AdminUIUXMasonry`, `initMasonry`, and `initGallery` exports.
+
 ## [1.0.0] - 2026-10-28
 
 ### Added

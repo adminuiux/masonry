@@ -61,6 +61,7 @@ export declare class AdminUIUXMasonry {
 }
 
 export declare function initMasonry(target?: HTMLElement | string, options?: MasonryOptions): AdminUIUXMasonry[];
+export declare function initGallery(root?: Document | HTMLElement | string): AdminUIUXMasonry[];
 
 export default AdminUIUXMasonry;
 

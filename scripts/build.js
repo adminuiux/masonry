@@ -15,6 +15,11 @@ const path = require('path');
 const terser = require('terser');
 
 const rootDir = path.resolve(__dirname, '..');
+
+// 0. Auto-sync package name, version, CDN, changelog, and previews before building
+const { syncVersion } = require('./sync-version');
+syncVersion({ pluginDir: rootDir, silent: false });
+
 const srcFile = path.join(rootDir, 'src', 'masonry.js');
 const distDir = path.join(rootDir, 'dist');
 
@@ -44,7 +49,8 @@ function convertUmdToEsm(code) {
 
 export {
     AdminUIUXMasonry,
-    initMasonry
+    initMasonry,
+    initGallery
 };
 
 export default AdminUIUXMasonry;

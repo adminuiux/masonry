@@ -42,13 +42,7 @@ npm install @adminuiux/masonry
 ### Via jsDelivr CDN
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@adminuiux/masonry@1.0.0/dist/masonry.min.js"></script>
-```
-
-Or from local project assets:
-
-```html
-<script src="../../assets/js/plugins-custom/masonry/dist/masonry.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@adminuiux/masonry@1.0.1/dist/masonry.min.js"></script>
 ```
 
 ---
@@ -186,12 +180,12 @@ By default, `@adminuiux/masonry` automatically injects the built-in lightbox int
 If you need a fully customized frontend layout (custom buttons, extra actions like "Share" or "Add to Cart", sidebar drawer, modified controls, or custom classes), simply place `#adminuiuxLightboxModal` (or any custom container with `data-lightbox-target`) directly on your page or template partial:
 
 ```html
-<div class="adminuiux-lightbox-modal" id="adminuiuxLightboxModal">
+<div class="adminuiux-lightbox-dialog" id="adminuiuxLightboxModal">
     <div class="backdrop"></div>
     <div class="adminuiux-lightbox-topbar">
         <div class="d-flex align-items-center gap-2">
             <span class="badge adminuiux-lightbox-badge-primary rounded-pill px-3 py-1 font-monospace" id="adminuiuxLbCounter">1 / 1</span>
-            <span class="text-white-50 small ms-2 d-none d-sm-inline" id="adminuiuxLbCategory">Gallery</span>
+            <span class="fg-50 small ms-2 d-none d-sm-inline" id="adminuiuxLbCategory">Gallery</span>
         </div>
         <div class="d-flex align-items-center gap-2">
             <!-- Custom Action Buttons can be added freely here -->
@@ -211,8 +205,8 @@ If you need a fully customized frontend layout (custom buttons, extra actions li
     <div class="adminuiux-lightbox-bottom">
         <div class="d-flex justify-content-between align-items-center mb-2">
             <div>
-                <h6 class="text-white mb-0 fw-semibold" id="adminuiuxLbTitle">Image Preview</h6>
-                <p class="text-white-50 small mb-0" id="adminuiuxLbDesc"></p>
+                <h6 class="fg-white mb-0 fw-semibold" id="adminuiuxLbTitle">Image Preview</h6>
+                <p class="fg-50 small mb-0" id="adminuiuxLbDesc"></p>
             </div>
         </div>
         <div class="adminuiux-lightbox-thumbs" id="adminuiuxLbThumbs"></div>

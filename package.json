@@ -1,6 +1,6 @@
 {
   "name": "@adminuiux/masonry",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Production-ready, zero-dependency responsive masonry layout engine and fullscreen lightbox photo slider for Bootstrap 6 and vanilla JavaScript with touch-swipe navigation, multi-column spanning, and aspect ratio auto-alignment.",
   "main": "dist/masonry.js",
   "module": "dist/masonry.esm.js",
@@ -27,9 +27,8 @@
   ],
   "scripts": {
     "test": "node test/masonry.test.js",
-    "build": "node scripts/build.js",
-    "version:sync": "node scripts/sync-version.js",
-    "zip": "node scripts/zip.js"
+    "build": "node scripts/sync-version.js && node scripts/build.js",
+    "version:sync": "node scripts/sync-version.js"
   },
   "keywords": [
     "masonry",

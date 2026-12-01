@@ -5,13 +5,14 @@
 'use strict';
 
 const assert = require('assert');
-const { AdminUIUXMasonry, initMasonry } = require('../src/index');
+const { AdminUIUXMasonry, initMasonry, initGallery } = require('../src/index');
 
 console.log('Running @adminuiux/masonry unit tests...\n');
 
 // 1. Verify Exports
 assert.strictEqual(typeof AdminUIUXMasonry, 'function', 'AdminUIUXMasonry class must be exported');
 assert.strictEqual(typeof initMasonry, 'function', 'initMasonry function must be exported');
+assert.strictEqual(typeof initGallery, 'function', 'initGallery function must be exported');
 assert.strictEqual(typeof AdminUIUXMasonry.openLightbox, 'function', 'AdminUIUXMasonry.openLightbox must be a static function');
 assert.strictEqual(typeof AdminUIUXMasonry.closeLightbox, 'function', 'AdminUIUXMasonry.closeLightbox must be a static function');
 

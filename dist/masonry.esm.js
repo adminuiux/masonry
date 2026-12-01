@@ -6,7 +6,7 @@
  * column spanning, and built-in interactive fullscreen photo slider/lightbox with touch swipe.
  * Works seamlessly in Browser (direct <script> / CDN), CommonJS, and ES Modules.
  *
- * @version 1.0.0
+ * @version 1.0.1
  * @author AdminUIUX
  * @license MIT
  */
@@ -52,7 +52,7 @@ if (typeof exports === 'object' && typeof module !== 'undefined') {
             }
 
             /* Lightbox Overlay */
-            .adminuiux-lightbox-modal {
+            .adminuiux-lightbox-dialog {
                 position: fixed;
                 top: 0;
                 left: 0;
@@ -67,13 +67,13 @@ if (typeof exports === 'object' && typeof module !== 'undefined') {
                 transition: opacity 0.28s ease, visibility 0.28s ease;
                 user-select: none;
             }
-            .adminuiux-lightbox-modal.show {
+            .adminuiux-lightbox-dialog.show {
                 opacity: 1;
                 visibility: visible;
             }
 
             /* Animated Backdrop */
-            .adminuiux-lightbox-modal .backdrop {
+            .adminuiux-lightbox-dialog .backdrop {
                 position: absolute;
                 top: 0;
                 left: 0;
@@ -87,7 +87,7 @@ if (typeof exports === 'object' && typeof module !== 'undefined') {
                 z-index: 1;
                 pointer-events: none;
             }
-            .adminuiux-lightbox-modal.show .backdrop {
+            .adminuiux-lightbox-dialog.show .backdrop {
                 opacity: 1;
             }
 
@@ -100,17 +100,22 @@ if (typeof exports === 'object' && typeof module !== 'undefined') {
                 z-index: 3;
                 flex-shrink: 0;
                 background: transparent !important;
-                position: relative;
+                position: absolute;
+                top: 0;
+                left: 0;
+                bottom: auto;
+                right: 0;
+                height: auto;
             }
             .adminuiux-lightbox-stage {
                 position: relative;
-                flex: 1 1 auto;
+                flex: 0 0 100%;
                 display: flex;
                 align-items: center;
                 justify-content: center;
                 overflow: visible;
-                padding: 0.5rem 1rem;
-                max-height: 670px;
+                padding: 0;
+                height: 100%;
                 background: transparent !important;
                 z-index: 2;
                 touch-action: none;
@@ -118,11 +123,10 @@ if (typeof exports === 'object' && typeof module !== 'undefined') {
                 -webkit-user-select: none;
             }
             .adminuiux-lightbox-img {
-                max-width: 100%;
-                max-height: calc(100vh - 220px);
+                width: 100%;
+                max-height: calc(100%);
                 object-fit: contain;
                 border-radius: var(--radius-3, var(--bs-border-radius, 0.375rem));
-                box-shadow: 0 20px 40px rgba(0,0,0,0.6);
                 transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease;
                 touch-action: none;
                 user-select: none;
@@ -153,8 +157,8 @@ if (typeof exports === 'object' && typeof module !== 'undefined') {
                 color: #ffffff;
             }
             .adminuiux-lightbox-btn.active {
-                background: var(--theme-base, var(--primary-base, var(--bs-primary, #0d6efd)));
-                border-color: var(--theme-base, var(--primary-base, var(--bs-primary, #0d6efd)));
+                background: var(--theme-base, var(--primary-base, #0d6efd));
+                border-color: var(--theme-base, var(--primary-base, #0d6efd));
             }
             .adminuiux-lightbox-nav {
                 position: absolute;
@@ -171,7 +175,13 @@ if (typeof exports === 'object' && typeof module !== 'undefined') {
                 z-index: 2;
                 position: relative;
                 background: transparent !important;
-                margin-top: auto;
+                margin-top: 0;
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                top: auto;
+                right: 0;
+                height: auto;
             }
             .adminuiux-lightbox-thumbs {
                 display: flex;
@@ -206,14 +216,14 @@ if (typeof exports === 'object' && typeof module !== 'undefined') {
             }
             .adminuiux-lightbox-thumb.active {
                 opacity: 1;
-                border-color: var(--theme-base, var(--primary-base, var(--bs-primary, #0d6efd)));
+                border-color: var(--theme-base, var(--primary-base, #0d6efd));
                 transform: scale(1.05);
             }
             .adminuiux-lightbox-thumb:hover {
                 opacity: 0.85;
             }
             .adminuiux-lightbox-badge-primary {
-                background-color: var(--theme-base, var(--primary-base, var(--bs-primary, #0d6efd)));
+                background-color: var(--theme-base, var(--primary-base, #0d6efd));
                 color: var(--theme-contrast, var(--primary-contrast, var(--bs-white, #ffffff)));
             }
         `;
@@ -248,13 +258,13 @@ if (typeof exports === 'object' && typeof module !== 'undefined') {
             } else if (options.lightboxSelector) {
                 modal = document.querySelector(options.lightboxSelector);
             } else {
-                modal = document.getElementById('adminuiuxLightboxModal') || document.querySelector('.adminuiux-lightbox-modal');
+                modal = document.getElementById('adminuiuxLightboxModal') || document.querySelector('.adminuiux-lightbox-dialog');
             }
 
             // 2. If not already present in the DOM, dynamically inject the default structure
             if (!modal) {
                 modal = document.createElement('div');
-                modal.className = 'adminuiux-lightbox-modal';
+                modal.className = 'adminuiux-lightbox-dialog';
                 modal.id = 'adminuiuxLightboxModal';
                 modal.innerHTML = `
                 <div class="backdrop"></div>
@@ -360,7 +370,7 @@ if (typeof exports === 'object' && typeof module !== 'undefined') {
                     return;
                 }
                 if (e.target === modal || e.target.id === 'adminuiuxLbStage' || e.target.classList.contains('backdrop')) {
-                    this.close();
+                    //this.close();
                 }
             }, true);
 
@@ -1228,7 +1238,8 @@ if (typeof exports === 'object' && typeof module !== 'undefined') {
 
 export {
     AdminUIUXMasonry,
-    initMasonry
+    initMasonry,
+    initGallery
 };
 
 export default AdminUIUXMasonry;
