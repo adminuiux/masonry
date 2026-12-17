@@ -26,7 +26,7 @@
 - **Thumbnail Preview Controls**: Configurable thumbnail preview strip with `data-thumb-preview="true|false"`.
 - **Dynamic JavaScript API**: Live column switching (`setColumns`), dynamic item insertion (`addItem`), and manual recalculation (`layout` / `refresh`).
 - **Bootstrap 6 Tabs Integration**: Automatically detects tab switching (`shown.bs.tab`) and recalculates layout without zero-height collapsing.
-- **CSS Variable Color Integration**: Integrates directly with `--adminuiux-primary` and Bootstrap 6 theme tokens.
+- **CSS Variable Color Integration**: Integrates directly with `--primary-base` and Bootstrap 6 theme tokens.
 - **Universal Distribution**: UMD, ESM, CommonJS, and Browser `<script>` tags.
 
 ---
@@ -42,7 +42,7 @@ npm install @adminuiux/masonry
 ### Via jsDelivr CDN
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@adminuiux/masonry@1.0.1/dist/masonry.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@adminuiux/masonry@1.0.2/dist/masonry.min.js"></script>
 ```
 
 ---

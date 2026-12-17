@@ -6,7 +6,7 @@
  * column spanning, and built-in interactive fullscreen photo slider/lightbox with touch swipe.
  * Works seamlessly in Browser (direct <script> / CDN), CommonJS, and ES Modules.
  *
- * @version 1.0.1
+ * @version 1.0.2
  * @author AdminUIUX
  * @license MIT
  */

@@ -2,6 +2,13 @@
 
 All notable changes to the `@adminuiux/masonry` plugin will be documented in this file.
 
+## [1.0.2] - 2026-12-10
+
+### Added / Updated
+- Verify Exports
+- Verify Defaults & Static Properties
+- All exports are correctly defined.
+
 ## [1.0.1] - 2026-11-19
 
 ### Added / Updated
