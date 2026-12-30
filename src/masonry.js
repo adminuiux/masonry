@@ -6,7 +6,7 @@
  * column spanning, and built-in interactive fullscreen photo slider/lightbox with touch swipe.
  * Works seamlessly in Browser (direct <script> / CDN), CommonJS, and ES Modules.
  *
- * @version 1.0.2
+ * @version 1.0.3
  * @author AdminUIUX
  * @license MIT
  */
@@ -829,30 +829,39 @@
         getResponsiveColumns(containerWidth) {
             const viewportWidth = (typeof window !== 'undefined' && window.innerWidth) ? window.innerWidth : containerWidth;
 
-            // 1. Explicit responsive map (e.g. data-responsive='{"768": 2, "1024": 3}')
+            // 1. Explicit responsive map (e.g. data-responsive='{"768": 1, "1024": 2}' or '{"md": 1, "lg": 2}')
             if (this.options.responsive && typeof this.options.responsive === 'object') {
-                const bps = Object.keys(this.options.responsive).map(Number).sort((a, b) => a - b);
-                const testWidth = viewportWidth;
+                const bsBreakpoints = { xs: 0, sm: 576, md: 768, lg: 1024, xl: 1280, '2xl': 1536 };
+                const entries = Object.entries(this.options.responsive)
+                    .map(([key, val]) => {
+                        const k = String(key).trim().toLowerCase();
+                        const width = bsBreakpoints[k] !== undefined ? bsBreakpoints[k] : Number(k);
+                        return { width, cols: parseInt(val, 10) };
+                    })
+                    .filter((entry) => !Number.isNaN(entry.width) && !Number.isNaN(entry.cols))
+                    .sort((a, b) => a.width - b.width);
 
-                if (testWidth < bps[0]) {
-                    const firstVal = parseInt(this.options.responsive[bps[0]], 10);
-                    return (firstVal > 1 && testWidth < 400 && containerWidth < 300) ? 1 : firstVal;
-                }
-                for (let i = 0; i < bps.length; i++) {
-                    const bp = bps[i];
-                    if (testWidth < bp) {
-                        return parseInt(this.options.responsive[bp], 10);
+                if (entries.length) {
+                    const testWidth = viewportWidth;
+                    if (testWidth < entries[0].width) {
+                        const firstVal = entries[0].cols;
+                        return (firstVal > 1 && testWidth < 400 && containerWidth < 300) ? 1 : firstVal;
                     }
+                    for (let i = 0; i < entries.length; i++) {
+                        if (testWidth < entries[i].width) {
+                            return entries[i].cols;
+                        }
+                    }
+                    return this.options.columns || 3;
                 }
-                return this.options.columns || 3;
             }
 
             // 2. Explicit breakpoint options (e.g. data-cols-xs="1", data-cols-md="3")
             if (this.options.hasExplicitBreakpoints) {
                 if (viewportWidth < 576) return this.options.colsXs;
                 if (viewportWidth < 768) return this.options.colsSm;
-                if (viewportWidth < 992) return this.options.colsMd;
-                if (viewportWidth < 1200) return this.options.colsLg;
+                if (viewportWidth < 1024) return this.options.colsMd;
+                if (viewportWidth < 1280) return this.options.colsLg;
                 return this.options.colsXl;
             }
 

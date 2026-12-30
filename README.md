@@ -42,7 +42,7 @@ npm install @adminuiux/masonry
 ### Via jsDelivr CDN
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@adminuiux/masonry@1.0.2/dist/masonry.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@adminuiux/masonry@1.0.3/dist/masonry.min.js"></script>
 ```
 
 ---
